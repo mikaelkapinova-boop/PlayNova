@@ -13,6 +13,7 @@ Ouvre `index.html` dans un navigateur. Le panier et le configurateur de packs ut
 - Pack fixe de 2 jeux au choix : 109,90 €.
 - Pack fixe de 3 jeux au choix : 159,90 €.
 - EA SPORTS FC 27 est proposé à l’unité et disponible dans les packs de jeux personnalisables.
+- La sélection inclut aussi Marvel's Wolverine, 007 First Light, Ghost of Yōtei et NBA 2K27, proposés à l’unité et dans les packs personnalisables.
 - Manette DualSense à l’unité : 54,90 €.
 - Pack de 2 manettes DualSense : 99,90 €.
 
