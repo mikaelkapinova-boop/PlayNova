@@ -2,42 +2,34 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#070b15" />
-  <meta name="description" content="Composez un pack de jeux PS5 et profitez de 8 % de remise sur 2 jeux ou 12 % sur 3 jeux chez PlayNova." />
-  <title>Boutique PS5 & packs de jeux — PlayNova</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="description" content="Découvrez d’abord les packs PlayStation 5, puis nos packs de jeux à prix fixe et composez votre sélection." />
+  <title>Packs PlayStation 5 et jeux à l’unité — PlayNova</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <div class="announcement">Livraison gratuite · délai estimé : 7 à 8 jours</div>
   <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="brand-mark">PN</span><span>Play<em>Nova</em></span></a><nav class="main-nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="boutique.html" aria-current="page">Boutique</a><a href="livraison.html">Livraison</a><a href="contact.html">Contact</a></nav><a class="cart-link" href="panier.html"><span>Panier</span><span class="cart-count" data-cart-count>0</span></a></div></header>
   <main class="shell">
-    <div class="page-head"><p class="eyebrow">PlayNova · sélection gaming</p><h1>Choisissez votre prochain jeu</h1><p>Composez votre pack selon vos envies : 8 % de remise sur 2 jeux, 12 % sur 3. Le prix et l’économie s’ajustent en direct.</p><p class="breadcrumbs"><a href="index.html">Accueil</a> / Boutique</p></div>
+    <div class="page-head"><p class="eyebrow">PlayNova · sélection gaming</p><h1>Nos packs PlayStation 5</h1><p>Commencez par choisir votre pack console. Retrouvez ensuite les formules de jeux à prix fixe, puis les jeux disponibles à l’unité.</p><p class="breadcrumbs"><a href="index.html">Accueil</a> / Boutique</p></div>
+
+    <section class="section section--tight console-packs-feature" aria-labelledby="console-packs-title"><div class="section-heading"><div><p class="eyebrow">En tête de sélection</p><h2 id="console-packs-title">Console + contenu du pack en photo</h2></div><p>Console et manette visibles ensemble ; la seconde offre ajoute aussi la jaquette de GTA VI.</p></div><div class="product-grid" data-products-grid="console"></div></section>
+
+    <section class="section section--tight game-pack-offers-section" id="offres-jeux" aria-labelledby="game-pack-offers-title"><div class="section-heading"><div><p class="eyebrow">Formules à prix fixe</p><h2 id="game-pack-offers-title">Choisissez votre pack de jeux</h2></div><p>Cliquez sur une formule pour choisir ensuite les jeux que vous voulez.</p></div><div class="game-pack-offers-grid" data-pack-offers></div></section>
 
     <section class="bundle-feature bundle-feature--shop" id="packs-jeux" data-pack-builder aria-labelledby="packs-title">
-      <div class="bundle-feature__intro"><p class="eyebrow">Le bon plan PlayNova</p><h2 id="packs-title">Votre pack. Vos jeux. Votre économie.</h2><p>Choisissez exactement les titres qui vous tentent. Les prix remisés sont calculés sur les tarifs affichés à l’unité.</p><span class="bundle-ribbon">2 jeux −8 % <i>·</i> 3 jeux −12 %</span></div>
+      <div class="bundle-feature__intro"><p class="eyebrow">Étape suivante · choix libre</p><h2 id="packs-title">Quels jeux voulez-vous inclure ?</h2><p>Le prix du pack est fixe quel que soit votre choix. La comparaison avec le prix à l’unité s’affiche dès que votre sélection est complète.</p><span class="bundle-ribbon">Pack 2 jeux · 109,90 € <i>·</i> Pack 3 jeux · 159,90 €</span></div>
       <div class="bundle-builder">
         <div class="bundle-builder__choices">
-          <div class="bundle-step"><span class="step-number">1</span><div><h3>Choisissez votre format</h3><p>Plus le pack est grand, plus l’économie augmente.</p></div></div>
-          <fieldset class="pack-size-picker"><legend class="sr-only">Nombre de jeux dans le pack</legend><label><input type="radio" name="pack-size" value="2" checked /><span>2 jeux <strong>−8 %</strong></span></label><label><input type="radio" name="pack-size" value="3" /><span>3 jeux <strong>−12 %</strong></span></label></fieldset>
-          <div class="bundle-step bundle-step--games"><span class="step-number">2</span><div><h3>Cochez vos jeux</h3><p data-pack-count>0 / 2 jeux sélectionnés</p></div></div>
-          <div class="game-choice-grid" data-pack-options></div>
-          <p class="pack-prompt" data-pack-prompt role="status">Cochez 2 jeux pour composer votre pack.</p>
+          <div class="bundle-step"><span class="step-number">1</span><div><h3>Choisissez 2 ou 3 jeux</h3><p data-pack-count>0 / 2 jeux sélectionnés</p></div></div>
+          <fieldset class="pack-size-picker"><legend class="sr-only">Nombre de jeux dans le pack</legend><label><input type="radio" name="pack-size" value="2" checked /><span>2 jeux <strong>109,90 €</strong></span></label><label><input type="radio" name="pack-size" value="3" /><span>3 jeux <strong>159,90 €</strong></span></label></fieldset>
+          <div class="bundle-step bundle-step--games"><span class="step-number">2</span><div><h3>Cochez vos jeux</h3><p>Les pochettes illustrent chaque titre.</p></div></div>
+          <div class="game-choice-grid" data-pack-options></div><p class="pack-prompt" data-pack-prompt role="status">Cochez 2 jeux pour composer votre pack.</p>
         </div>
-        <aside class="bundle-builder__summary" aria-label="Récapitulatif de votre pack">
-          <div class="summary-title"><span class="summary-title__icon">✦</span><div><strong>Votre sélection</strong><small>Les choix restent modifiables</small></div></div>
-          <div class="pack-preview" data-pack-preview><p class="pack-preview-empty">Vos jeux choisis apparaîtront ici.</p></div>
-          <div class="bundle-price-line"><span>Prix à l’unité</span><del data-pack-original>— €</del></div>
-          <div class="bundle-price-line bundle-price-line--total"><span>Prix du pack</span><strong data-pack-price>— €</strong></div>
-          <p class="bundle-savings" data-pack-savings>Remise appliquée lorsque le pack est complet</p>
-          <button class="button button--wide" type="button" data-pack-add disabled>Ajouter le pack au panier</button>
-          <small class="bundle-legal">Prix PlayNova proposés. Format et disponibilité à confirmer avant ouverture des commandes.</small>
-        </aside>
+        <aside class="bundle-builder__summary" aria-label="Récapitulatif de votre pack"><div class="summary-title"><span class="summary-title__icon">✦</span><div><strong>Votre sélection</strong><small>Prix fixe selon la formule choisie</small></div></div><div class="pack-preview" data-pack-preview><p class="pack-preview-empty">Vos jeux choisis apparaîtront ici.</p></div><div class="bundle-price-line"><span>Prix à l’unité</span><del data-pack-original>— €</del></div><div class="bundle-price-line bundle-price-line--total"><span>Prix du pack</span><strong data-pack-price>109,90 €</strong></div><p class="bundle-savings" data-pack-savings>Prix fixe du pack : 109,90 €</p><button class="button button--wide" type="button" data-pack-add disabled>Ajouter le pack au panier</button><small class="bundle-legal">Prix PlayNova proposés · format et disponibilité à confirmer.</small></aside>
       </div>
     </section>
 
-    <section class="section section--tight" aria-labelledby="recommendations-title"><div class="section-heading"><div><p class="eyebrow">Des sélections qui ont du sens</p><h2 id="recommendations-title">Nos packs recommandés</h2></div><p>Des associations pensées par style de jeu. Vous pouvez les reprendre telles quelles ou personnaliser votre pack juste au-dessus.</p></div><div class="recommendation-grid" data-pack-recommendations></div></section>
-
-    <section class="section section--tight" aria-labelledby="consoles-title"><div class="section-heading"><div><p class="eyebrow">Pour passer à la console</p><h2 id="consoles-title">Packs PlayStation 5</h2></div><p>Les deux offres PS5 demandées, avec le prix et le contenu clairement indiqués.</p></div><div class="product-grid" data-products-grid="console"></div></section>
-    <section class="section section--tight" aria-labelledby="games-title"><div class="section-heading"><div><p class="eyebrow">Les jeux du moment</p><h2 id="games-title">Jeux PS5</h2></div><p>Des nouveautés et des genres variés pour composer un pack qui vous ressemble.</p></div><div class="product-grid product-grid--catalog" data-products-grid="game"></div></section>
-    <section class="section section--tight" aria-labelledby="accessories-title"><div class="section-heading"><div><p class="eyebrow">Tout pour jouer confortablement</p><h2 id="accessories-title">Accessoires PS5</h2></div><p>Manette, audio et essentiels pour compléter votre installation.</p></div><div class="product-grid product-grid--catalog" data-products-grid="accessory"></div></section>
+    <section class="section section--tight" id="jeux-a-lunite" aria-labelledby="games-title"><div class="section-heading"><div><p class="eyebrow">À l’unité</p><h2 id="games-title">Jeux PS5</h2></div><p>Chaque titre peut aussi être acheté séparément.</p></div><div class="product-grid product-grid--catalog" data-products-grid="game"></div></section>
+    <section class="section section--tight" id="accessoires" aria-labelledby="accessories-title"><div class="section-heading"><div><p class="eyebrow">Pour compléter la console</p><h2 id="accessories-title">Accessoires PS5</h2></div><p>Manettes, casque et essentiels pour votre installation.</p></div><div class="product-grid product-grid--catalog" data-products-grid="accessory"></div></section>
     <div class="notice" style="margin-bottom:54px"><strong>Avant l’ouverture :</strong> prix PlayNova proposés à titre indicatif ; formats des jeux, compatibilité, état et disponibilité doivent être confirmés par le vendeur. Livraison annoncée gratuite sous 7 à 8 jours, à confirmer selon les conditions réelles. Le paiement en ligne et la prise de commande ne sont pas activés.</div>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><div class="footer-about"><a class="brand" href="index.html"><span class="brand-mark">PN</span><span>Play<em>Nova</em></span></a><p>Les informations vendeur et les modalités de commande seront complétées avant l’ouverture de la boutique.</p></div><div class="footer-group"><h3>La boutique</h3><a href="boutique.html">Nos produits</a><a href="panier.html">Mon panier</a><a href="livraison.html">Livraison et retours</a><a href="contact.html">Contact</a></div><div class="footer-group"><h3>Informations</h3><a href="mentions-legales.html">Mentions légales</a><a href="conditions.html">Conditions de vente</a><a href="confidentialite.html">Confidentialité</a></div></div><div class="footer-bottom"><div class="shell"><span>© 2026 PlayNova</span><span>Site en préparation — commandes indisponibles</span></div></div></footer>

@@ -1,7 +1,8 @@
 const PRODUCTS = {
   "ps5-1to": { id: "ps5-1to", title: "PlayStation 5 · 1 To", subtitle: "Console avec une manette sans fil", price: 59990, image: "assets/playnova-reference.jpg", kind: "console", badge: "CONSOLE + MANETTE", detail: "Console PlayStation 5 de 1 To accompagnée d’une manette. Version, état et disponibilité à confirmer avant l’ouverture des commandes.", href: "ps5-1to.html" },
   "ps5-gta6": { id: "ps5-gta6", title: "Pack PlayStation 5 · 1 To + GTA VI", subtitle: "Console, une manette et Grand Theft Auto VI", price: 64990, image: "assets/playnova-reference.jpg", kind: "console", badge: "PACK GTA VI", detail: "Console PlayStation 5 de 1 To, une manette et GTA VI. Format du jeu, version, état et disponibilité à confirmer.", href: "ps5-gta6.html" },
-  "dualsense": { id: "dualsense", title: "Manette sans fil DualSense", subtitle: "Retour haptique · gâchettes adaptatives", price: 5490, image: "assets/products/controller.jpg", kind: "accessory", badge: "ACCESSOIRE", detail: "Manette sans fil DualSense pour PlayStation 5. Coloris et disponibilité à confirmer.", href: "produit.html?article=dualsense" },
+  "dualsense": { id: "dualsense", title: "Manette sans fil DualSense", subtitle: "Retour haptique · gâchettes adaptatives", price: 5490, image: "assets/products/controller-full.jpg", kind: "accessory", badge: "À L’UNITÉ", detail: "Une manette sans fil DualSense pour PlayStation 5. Coloris et disponibilité à confirmer.", href: "produit.html?article=dualsense" },
+  "dualsense-2pack": { id: "dualsense-2pack", title: "Pack de 2 manettes DualSense", subtitle: "Deux manettes sans fil pour jouer à plusieurs", price: 9990, image: "assets/products/controller-full.jpg", kind: "accessory", badge: "PACK · 2 MANETTES", detail: "Deux manettes sans fil DualSense pour PlayStation 5. Le pack coûte 9,90 € de moins que deux manettes vendues à l’unité. Coloris et disponibilité à confirmer.", href: "produit.html?article=dualsense-2pack" },
   "charging-station": { id: "charging-station", title: "Station de rechargement DualSense", subtitle: "Rechargez deux manettes simultanément", price: 2490, image: "assets/products/charging-station.jpg", kind: "accessory", badge: "ACCESSOIRE", detail: "Station de recharge pour manettes DualSense. Disponibilité à confirmer.", href: "produit.html?article=charging-station" },
   "vertical-stand": { id: "vertical-stand", title: "Socle vertical PS5", subtitle: "Pour installer la console à la verticale", price: 2490, image: "assets/products/vertical-stand.jpg", kind: "accessory", badge: "ACCESSOIRE", detail: "Socle vertical pour console PlayStation 5. Compatibilité et disponibilité à confirmer.", href: "produit.html?article=vertical-stand" },
   "pulse-elite": { id: "pulse-elite", title: "Casque sans fil PULSE Elite", subtitle: "Audio sans fil pour votre espace de jeu", price: 9990, image: "assets/products/pulse-elite.jpg", kind: "accessory", badge: "AUDIO PS5", detail: "Casque sans fil PULSE Elite pour PlayStation 5. Disponibilité à confirmer.", href: "produit.html?article=pulse-elite" },
@@ -13,12 +14,8 @@ const PRODUCTS = {
 };
 
 const GAME_IDS = ["game-gta6", "game-cod-mw4", "game-phantom-blade", "game-requiem", "game-football-manager"];
-const DISCOUNTS = { 2: 0.08, 3: 0.12 };
-const RECOMMENDED_PACKS = [
-  { title: "Action & aventures", ids: ["game-gta6", "game-phantom-blade"], description: "Deux mondes à explorer, deux styles de combat." },
-  { title: "Tirs & grand spectacle", ids: ["game-gta6", "game-cod-mw4"], description: "Un monde ouvert et un FPS pour varier les sessions." },
-  { title: "Le trio intense", ids: ["game-gta6", "game-cod-mw4", "game-phantom-blade"], description: "Trois aventures d’action, avec 12 % de remise sur les jeux." }
-];
+const PACK_PRICES = { 2: 10990, 3: 15990 };
+const PACK_GAME_EXAMPLES = { 2: ["game-gta6", "game-phantom-blade"], 3: ["game-gta6", "game-cod-mw4", "game-requiem"] };
 const CART_KEY = "playnova-cart-v1";
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
@@ -32,7 +29,7 @@ function resolveProduct(id) {
   if (gameIds.length !== size || new Set(gameIds).size !== size || gameIds.some((gameId) => !GAME_IDS.includes(gameId))) return null;
   const games = gameIds.map((gameId) => PRODUCTS[gameId]);
   const originalPrice = games.reduce((sum, game) => sum + game.price, 0);
-  const price = Math.round(originalPrice * (1 - DISCOUNTS[size]) / 10) * 10;
+  const price = PACK_PRICES[size];
   return { id, title: `Pack ${size} jeux PS5`, subtitle: games.map((game) => game.title).join(" · "), price, originalPrice, savings: originalPrice - price, kind: "bundle", image: games[0].image, games, href: "boutique.html#packs-jeux" };
 }
 function readCart() {
@@ -59,8 +56,11 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
 }
 function productCard(product) {
-  const components = product.kind === "console" ? `<div class="product-component-strip"><span><img src="assets/playnova-reference.jpg" alt="" /><small>PS5 · 1 To</small></span><span><img src="assets/products/controller.jpg" alt="" /><small>Manette</small></span>${product.id === "ps5-gta6" ? `<span><img src="assets/products/gta-vi.jpg" alt="" /><small>GTA VI</small></span>` : ""}</div>` : "";
-  return `<article class="product-card"><a class="product-art product-art--${product.kind}" href="${product.href}"><img src="${product.image}" alt="" loading="lazy" /><span class="product-badge">${product.badge}</span></a>${components}<div class="product-card__body"><h3>${product.title}</h3><p>${product.subtitle}</p><div class="product-card__bottom"><div><span class="price">${formatMoney(product.price)}</span><span class="price-note">Prix PlayNova proposé · livraison offerte</span></div><div class="product-card__actions"><a class="button button--small button--secondary" href="${product.href}">Détails</a><button class="button button--small" type="button" data-add-to-cart="${product.id}">Ajouter</button></div></div></div></article>`;
+  const consoleArt = `<a class="product-art product-art--bundle ${product.id === "ps5-gta6" ? "product-art--bundle-gta" : "product-art--bundle-console"}" href="${product.href}"><span class="product-badge">${product.badge}</span><div class="bundle-cover__items"><figure class="bundle-cover__item bundle-cover__item--console"><img src="assets/products/ps5-console-crop.svg" alt="" loading="lazy" /><figcaption>PS5 · 1 To</figcaption></figure><span class="bundle-cover__plus">+</span><figure class="bundle-cover__item bundle-cover__item--controller"><img src="assets/products/controller-full.jpg" alt="" loading="lazy" /><figcaption>Manette DualSense</figcaption></figure>${product.id === "ps5-gta6" ? `<span class="bundle-cover__plus bundle-cover__plus--second">+</span><figure class="bundle-cover__item bundle-cover__item--game"><img src="assets/products/gta-vi.jpg" alt="" loading="lazy" /><figcaption>GTA VI</figcaption></figure>` : ""}</div><span class="bundle-cover__caption">${product.id === "ps5-gta6" ? "LE PACK COMPLET POUR JOUER" : "LE PACK POUR BIEN DÉMARRER"}</span></a>`;
+  const controllerPackArt = `<a class="product-art product-art--controller-bundle" href="${product.href}"><span class="product-badge">${product.badge}</span><div class="controller-pair-cover"><figure><img src="assets/products/controller-full.jpg" alt="" loading="lazy" /><figcaption>Manette 1</figcaption></figure><span class="bundle-cover__plus">+</span><figure><img src="assets/products/controller-full.jpg" alt="" loading="lazy" /><figcaption>Manette 2</figcaption></figure></div><span class="bundle-cover__caption">DEUX MANETTES · PLUS DE PARTIES À DEUX</span></a>`;
+  const art = product.kind === "console" ? consoleArt : product.id === "dualsense-2pack" ? controllerPackArt : `<a class="product-art product-art--${product.kind}" href="${product.href}"><img src="${product.image}" alt="" loading="lazy" /><span class="product-badge">${product.badge}</span></a>`;
+  const priceNote = product.id === "dualsense-2pack" ? "Deux manettes · économisez 9,90 €" : "Prix PlayNova proposé · livraison offerte";
+  return `<article class="product-card">${art}<div class="product-card__body"><h3>${product.title}</h3><p>${product.subtitle}</p><div class="product-card__bottom"><div><span class="price">${formatMoney(product.price)}</span><span class="price-note">${priceNote}</span></div><div class="product-card__actions"><a class="button button--small button--secondary" href="${product.href}">Détails</a><button class="button button--small" type="button" data-add-to-cart="${product.id}">Ajouter</button></div></div></div></article>`;
 }
 function renderProductGrids() {
   document.querySelectorAll("[data-products-grid]").forEach((grid) => {
@@ -72,20 +72,15 @@ function renderProductGrids() {
     grid.innerHTML = ids.map((id) => PRODUCTS[id]).filter(Boolean).map(productCard).join("");
   });
 }
-function renderPackRecommendations() {
-  const container = document.querySelector("[data-pack-recommendations]");
+function renderPackOffers() {
+  const container = document.querySelector("[data-pack-offers]");
   if (!container) return;
-  container.innerHTML = RECOMMENDED_PACKS.map((recommendation) => {
-    const pricing = bundlePrice(recommendation.ids);
-    const size = recommendation.ids.length;
-    return `<article class="recommendation-card"><div class="recommendation-card__art">${recommendation.ids.map((id) => `<img src="${PRODUCTS[id].image}" alt="" loading="lazy" />`).join("")}</div><div class="recommendation-card__body"><p class="eyebrow">Pack ${size} jeux · −${Math.round(pricing.rate * 100)} %</p><h3>${recommendation.title}</h3><p>${recommendation.description}</p><div class="recommendation-prices"><strong>${formatMoney(pricing.price)}</strong><del>${formatMoney(pricing.original)}</del><span>−${formatMoney(pricing.savings)}</span></div><button class="button button--small button--secondary" type="button" data-pack-preset="${recommendation.ids.join(",")}">Choisir cette sélection</button></div></article>`;
-  }).join("");
+  container.innerHTML = [2, 3].map((size) => `<article class="game-pack-offer game-pack-offer--${size}"><div class="game-pack-cover game-pack-cover--${size}" aria-label="Exemples de jaquettes pour votre pack personnalisable de ${size} jeux"><div class="game-pack-cover__art">${PACK_GAME_EXAMPLES[size].map((id) => `<figure><img src="${PRODUCTS[id].image}" alt="" loading="lazy" /></figure>`).join("")}</div><div class="game-pack-cover__caption"><strong>${size} JEUX</strong><span>VOTRE CHOIX</span></div></div><div class="game-pack-offer__body"><p class="eyebrow">OFFRE PACK · ${size} JEUX</p><h3>Pack ${size} jeux PS5</h3><p>Choisissez librement ${size} titres parmi la sélection. Le prix du pack reste fixe.</p><strong class="game-pack-offer__price">${formatMoney(PACK_PRICES[size])}</strong><button class="button button--small" type="button" data-pack-select-size="${size}">Choisir mes ${size} jeux <span aria-hidden="true">→</span></button></div></article>`).join("");
 }
 function bundlePrice(gameIds) {
   const original = gameIds.reduce((sum, id) => sum + PRODUCTS[id].price, 0);
-  const rate = DISCOUNTS[gameIds.length] || 0;
-  const discounted = rate ? Math.round(original * (1 - rate) / 10) * 10 : 0;
-  return { original, price: discounted, savings: original - discounted, rate };
+  const price = PACK_PRICES[gameIds.length];
+  return { original, price, savings: original - price };
 }
 function renderPackBuilder() {
   const builder = document.querySelector("[data-pack-builder]");
@@ -106,9 +101,9 @@ function updatePackBuilder(builder, message = "") {
   const preview = builder.querySelector("[data-pack-preview]");
   if (preview) preview.innerHTML = selected.length ? selected.map((id) => `<div class="pack-preview-item"><img src="${PRODUCTS[id].image}" alt="" /><span>${PRODUCTS[id].title}</span></div>`).join("") : `<p class="pack-preview-empty">Vos jeux choisis apparaîtront ici.</p>`;
   const pricing = selected.length === size ? bundlePrice(selected) : null;
-  builder.querySelector("[data-pack-price]").textContent = pricing ? formatMoney(pricing.price) : "— €";
+  builder.querySelector("[data-pack-price]").textContent = formatMoney(PACK_PRICES[size]);
   builder.querySelector("[data-pack-original]").textContent = pricing ? formatMoney(pricing.original) : "— €";
-  builder.querySelector("[data-pack-savings]").textContent = pricing ? `Économisez ${formatMoney(pricing.savings)} (${Math.round(pricing.rate * 100)} %)` : `Remise de ${Math.round(DISCOUNTS[size] * 100)} % lorsque le pack est complet`;
+  builder.querySelector("[data-pack-savings]").textContent = pricing ? `Votre économie : ${formatMoney(pricing.savings)} sur les prix à l’unité` : `Prix fixe du pack : ${formatMoney(PACK_PRICES[size])}`;
   builder.querySelector("[data-pack-add]").disabled = !pricing;
 }
 function addToCart(id) {
@@ -122,7 +117,8 @@ function addToCart(id) {
 }
 function cartThumb(product) {
   if (product.kind === "bundle") return `<div class="cart-thumb cart-thumb--games" aria-hidden="true">${product.games.map((game) => `<img src="${game.image}" alt="" />`).join("")}</div>`;
-  if (product.id === "ps5-gta6") return `<div class="cart-thumb cart-thumb--games" aria-hidden="true"><img src="assets/playnova-reference.jpg" alt="" /><img src="assets/products/gta-vi.jpg" alt="" /></div>`;
+  if (product.kind === "console") return `<div class="cart-thumb cart-thumb--components" aria-hidden="true"><img src="assets/products/ps5-console-crop.svg" alt="" /><img src="assets/products/controller-full.jpg" alt="" />${product.id === "ps5-gta6" ? `<img src="assets/products/gta-vi.jpg" alt="" />` : ""}</div>`;
+  if (product.id === "dualsense-2pack") return `<div class="cart-thumb cart-thumb--controllers" aria-hidden="true"><img src="assets/products/controller-full.jpg" alt="" /><img src="assets/products/controller-full.jpg" alt="" /></div>`;
   return `<div class="cart-thumb" aria-hidden="true"><img src="${product.image}" alt="" /></div>`;
 }
 function renderCart() {
@@ -137,7 +133,7 @@ function renderCart() {
   summary.hidden = false;
   container.innerHTML = entries.map(([id, qty]) => {
     const product = resolveProduct(id);
-    const details = product.kind === "bundle" ? `<p class="cart-bundle-games">${product.games.map((game) => `<span><img src="${game.image}" alt="" />${game.title}</span>`).join("")}</p><p class="cart-saving">Économie du pack : ${formatMoney(product.savings)} sur les prix affichés</p>` : `<p>${product.subtitle}</p>`;
+    const details = product.kind === "bundle" ? `<p class="cart-bundle-games">${product.games.map((game) => `<span><img src="${game.image}" alt="" />${game.title}</span>`).join("")}</p><p class="cart-saving">Économie du pack : ${formatMoney(product.savings)} sur les prix affichés</p>` : product.id === "dualsense-2pack" ? `<p>${product.subtitle}</p><p class="cart-saving">Économie du pack : ${formatMoney(PRODUCTS.dualsense.price * 2 - product.price)}</p>` : `<p>${product.subtitle}</p>`;
     return `<article class="cart-line">${cartThumb(product)}<div class="cart-line__copy"><a class="cart-line__title" href="${product.href}">${product.title}</a>${details}<button class="text-button" type="button" data-remove="${id}">Supprimer</button></div><label class="quantity-control"><span class="sr-only">Quantité pour ${product.title}</span><button type="button" data-quantity="${id}" data-change="-1" aria-label="Retirer un exemplaire">−</button><output>${qty}</output><button type="button" data-quantity="${id}" data-change="1" aria-label="Ajouter un exemplaire">+</button></label><strong class="cart-line__price">${formatMoney(product.price * qty)}</strong></article>`;
   }).join("");
   const total = entries.reduce((sum, [id, qty]) => sum + resolveProduct(id).price * qty, 0);
@@ -149,7 +145,8 @@ function renderProductPage() {
   if (!detail) return;
   const product = PRODUCTS[new URLSearchParams(window.location.search).get("article")];
   if (!product) { detail.innerHTML = `<div class="empty-state"><h1>Article introuvable</h1><a class="button" href="boutique.html">Retour à la boutique</a></div>`; return; }
-  detail.innerHTML = `<div class="detail-visual detail-visual--product"><img src="${product.image}" alt="${product.title}" /></div><div class="detail-panel"><p class="eyebrow">PlayNova · ${product.kind === "game" ? "jeu PS5" : "accessoire PS5"}</p><h1>${product.title}</h1><p>${product.detail}</p><div class="detail-price">${formatMoney(product.price)}</div><p>Livraison annoncée gratuite · délai estimé : 7 à 8 jours.</p><button class="button button--wide" type="button" data-add-to-cart="${product.id}">Ajouter au panier</button><p class="small-print">Prix PlayNova proposé. Format, compatibilité, disponibilité et modalités de vente à confirmer avant toute ouverture de commande. Le panier est une prévisualisation locale : aucun paiement n’est activé.</p></div>`;
+  const productVisual = product.id === "dualsense-2pack" ? `<div class="detail-visual detail-visual--product"><div class="controller-pair-cover controller-pair-cover--detail"><figure><img src="assets/products/controller-full.jpg" alt="Première manette sans fil DualSense" /><figcaption>Manette 1</figcaption></figure><span class="bundle-cover__plus">+</span><figure><img src="assets/products/controller-full.jpg" alt="Deuxième manette sans fil DualSense" /><figcaption>Manette 2</figcaption></figure></div></div>` : `<div class="detail-visual detail-visual--product"><img src="${product.image}" alt="${product.title}" /></div>`;
+  detail.innerHTML = `${productVisual}<div class="detail-panel"><p class="eyebrow">PlayNova · ${product.kind === "game" ? "jeu PS5" : "accessoire PS5"}</p><h1>${product.title}</h1><p>${product.detail}</p><div class="detail-price">${formatMoney(product.price)}</div><p>Livraison annoncée gratuite · délai estimé : 7 à 8 jours.</p><button class="button button--wide" type="button" data-add-to-cart="${product.id}">Ajouter au panier</button><p class="small-print">Prix PlayNova proposé. Format, compatibilité, disponibilité et modalités de vente à confirmer avant toute ouverture de commande. Le panier est une prévisualisation locale : aucun paiement n’est activé.</p></div>`;
   document.title = `${product.title} — PlayNova`;
 }
 document.addEventListener("change", (event) => {
@@ -170,16 +167,17 @@ document.addEventListener("change", (event) => {
   }
 });
 document.addEventListener("click", (event) => {
-  const preset = event.target.closest("[data-pack-preset]");
-  if (preset) {
+  const packChoice = event.target.closest("[data-pack-select-size]");
+  if (packChoice) {
     const builder = document.querySelector("[data-pack-builder]");
-    const ids = preset.dataset.packPreset.split(",");
-    const sizeChoice = builder.querySelector(`input[name="pack-size"][value="${ids.length}"]`);
+    const size = Number(packChoice.dataset.packSelectSize);
+    const sizeChoice = builder.querySelector(`input[name="pack-size"][value="${size}"]`);
     if (sizeChoice) sizeChoice.checked = true;
-    builder.querySelectorAll("[data-pack-options] input").forEach((input) => { input.checked = ids.includes(input.value); });
+    const selected = [...builder.querySelectorAll("[data-pack-options] input:checked")];
+    selected.slice(size).forEach((input) => { input.checked = false; });
     updatePackBuilder(builder);
     builder.scrollIntoView({ behavior: "smooth", block: "start" });
-    builder.querySelector("[data-pack-add]").focus({ preventScroll: true });
+    builder.querySelector("[data-pack-options] input").focus({ preventScroll: true });
     return;
   }
   const addPack = event.target.closest("[data-pack-add]");
@@ -205,7 +203,7 @@ document.addEventListener("click", (event) => {
   }
 });
 renderProductGrids();
-renderPackRecommendations();
+renderPackOffers();
 renderPackBuilder();
 renderProductPage();
 updateCartCount();

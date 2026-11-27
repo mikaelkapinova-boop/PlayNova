@@ -6,12 +6,16 @@ Boutique vitrine statique en français, dans le thème de la référence PlayNov
 
 Ouvre `index.html` dans un navigateur. Le panier et le configurateur de packs utilisent `localStorage` et fonctionnent sans serveur. Le site ne collecte pas d’adresse et ne traite aucun paiement.
 
-## Packs et tarifs proposés
+## Offres mises en avant
 
-- PlayStation 5 · 1 To + manette : 599,90 €.
-- PlayStation 5 · 1 To + manette + GTA VI : 649,90 €.
-- Packs de jeux personnalisables : 8 % de remise pour 2 jeux, 12 % pour 3 jeux. L’économie est recalculée sur les prix PlayNova affichés à l’unité et conservée dans le panier.
-- La sélection comprend GTA VI, Call of Duty: Modern Warfare 4, Phantom Blade Zero, Resident Evil Requiem, Football Manager 27 Console, une manette DualSense, un casque PULSE Elite, un socle vertical et une station de recharge.
+- PlayStation 5 · 1 To + une manette : 599,90 €.
+- PlayStation 5 · 1 To + une manette + GTA VI : 649,90 €.
+- Pack fixe de 2 jeux au choix : 109,90 €.
+- Pack fixe de 3 jeux au choix : 159,90 €.
+- Manette DualSense à l’unité : 54,90 €.
+- Pack de 2 manettes DualSense : 99,90 €.
+
+Les photos de couverture montrent les éléments inclus dans chaque pack console et manettes. Les packs de jeux ont des couvertures illustrées avec les jaquettes PS5 ; le client choisit ensuite les titres. Le panier conserve les choix et affiche l’économie sur les prix à l’unité.
 
 Les tarifs des accessoires et jeux sont des propositions PlayNova. Les formats des jeux, les droits d’utilisation des visuels, la compatibilité, la disponibilité, la provenance et l’état du stock sont à confirmer avant commercialisation.
 

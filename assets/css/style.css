@@ -299,3 +299,113 @@ h3 { margin-bottom: 10px; font-size: 1.23rem; }
 .detail-bundle-parts figcaption { min-height: 36px; display: grid; place-items: center; padding: 6px; color: #dce7f7; font-size: .72rem; font-weight: 750; text-align: center; }
 @media (max-width: 800px) { .detail-bundle-parts img { height: 86px; } }
 @media (max-width: 560px) { .detail-bundle-parts img { height: 75px; } }
+
+/* Offres console : chaque élément est visible sur la couverture */
+.console-packs-feature { padding-top: 30px; }
+.product-art--bundle { position: relative; display: flex; min-height: 285px; height: 285px; align-items: center; justify-content: center; padding: 43px 20px 38px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, rgba(21, 115, 255, .28), transparent 56%), linear-gradient(145deg, #0b1b33, #080d19 75%); }
+.product-art--bundle::after { inset: 0; background: linear-gradient(180deg, rgba(2, 7, 15, .12), transparent 56%, rgba(2, 7, 15, .5)); }
+.bundle-cover__items { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; gap: 0; }
+.bundle-cover__item { position: relative; z-index: 1; width: 43%; height: 190px; overflow: hidden; margin: 0; border: 1px solid rgba(157, 217, 255, .66); border-radius: 15px; background: #f4f6fb; box-shadow: 0 13px 30px rgba(0, 0, 0, .38); }
+.bundle-cover__item img { width: 100%; height: 100%; object-fit: contain; opacity: 1; }
+.bundle-cover__item--console img { padding: 2px; background: #fff; }
+.bundle-cover__item--controller img { padding: 10px; background: #f1f3f9; }
+.bundle-cover__item--game img { object-fit: cover; padding: 0; }
+.bundle-cover__item figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 6px 4px; background: rgba(5, 12, 24, .88); color: #fff; font-size: .69rem; font-weight: 800; line-height: 1.1; text-align: center; }
+.bundle-cover__plus { position: absolute; z-index: 3; top: 50%; left: 50%; width: 30px; height: 30px; display: grid; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, .56); border-radius: 50%; background: linear-gradient(140deg, #1683ff, #00bce8); color: #fff; font-size: 1.2rem; font-weight: 800; box-shadow: 0 0 22px rgba(0, 177, 255, .4); }
+.product-art--bundle-gta .bundle-cover__item { width: 29%; height: 178px; }
+.product-art--bundle-gta .bundle-cover__item--game { height: 178px; }
+.product-art--bundle-gta .bundle-cover__plus { left: 35%; }
+.product-art--bundle-gta .bundle-cover__plus--second { left: 65%; }
+.bundle-cover__caption { position: absolute; z-index: 2; right: 16px; bottom: 10px; left: 16px; color: #bdefff; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-align: center; text-shadow: 0 2px 10px #001; }
+.game-pack-offers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.game-pack-offer { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(240px, .95fr); border: 1px solid rgba(36, 147, 255, .32); border-radius: 22px; background: linear-gradient(150deg, #121e33, #0b1220); box-shadow: 0 17px 44px rgba(0, 54, 130, .12); }
+.game-pack-offer__cover { min-height: 235px; overflow: hidden; background: #081326; }
+.game-pack-offer__cover img { width: 100%; height: 100%; object-fit: cover; }
+.game-pack-offer__body { display: flex; flex-direction: column; align-items: flex-start; padding: 22px; }
+.game-pack-offer__body .eyebrow { margin-bottom: 7px; font-size: .68rem; }
+.game-pack-offer__body h3 { margin-bottom: 8px; font-size: 1.28rem; }
+.game-pack-offer__body > p:not(.eyebrow) { margin-bottom: 12px; color: var(--muted); font-size: .85rem; }
+.game-pack-offer__price { display: block; margin: auto 0 14px; font-size: 1.75rem; letter-spacing: -.05em; }
+.game-pack-offer__body .button { width: 100%; }
+.bundle-feature--shop { margin-top: 16px; }
+.bundle-feature__intro .bundle-ribbon { margin-top: 2px; }
+.bundle-builder__summary .bundle-price-line--total strong { font-variant-numeric: tabular-nums; }
+.detail-visual--bundle { position: relative; height: 470px; min-height: 470px; max-height: 470px; display: flex; align-items: center; justify-content: center; padding: 40px 23px 46px; border-color: rgba(40, 162, 255, .35); background: radial-gradient(ellipse at center, rgba(18, 115, 255, .22), transparent 56%), linear-gradient(145deg, #0b1b33, #080d19 75%); }
+.detail-visual--bundle .bundle-cover__items { height: 100%; }
+.detail-visual--bundle .bundle-cover__item { width: 43%; height: 340px; border-radius: 18px; }
+.detail-visual--bundle .bundle-cover__item--game { height: 340px; }
+.detail-visual--bundle.detail-visual--bundle-gta .bundle-cover__item { width: 29%; height: 305px; }
+.detail-visual--bundle.detail-visual--bundle-gta .bundle-cover__item--game { height: 305px; }
+.detail-visual--bundle .bundle-cover__item figcaption { padding: 9px 5px; font-size: .82rem; }
+.detail-visual--bundle .bundle-cover__caption { bottom: 15px; font-size: .82rem; }
+.cart-thumb--components { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; overflow: hidden; border-radius: 12px; background: #f5f6fa; }
+.cart-thumb--components img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: white; }
+.cart-thumb--components img:nth-child(3) { display: none; }
+.cart-thumb--components:has(img:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+.cart-thumb--components:has(img:nth-child(3)) img:nth-child(3) { display: block; }
+@media (max-width: 950px) {
+  .game-pack-offers-grid { grid-template-columns: 1fr; }
+  .game-pack-offer { grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); }
+  .product-art--bundle { height: 270px; }
+  .detail-visual--bundle { height: 420px; min-height: 420px; }
+  .detail-visual--bundle .bundle-cover__item { height: 295px; }
+  .detail-visual--bundle.detail-visual--bundle-gta .bundle-cover__item { height: 270px; }
+}
+@media (max-width: 650px) {
+  .product-art--bundle { height: 250px; min-height: 250px; padding-inline: 15px; }
+  .bundle-cover__item { height: 165px; }
+  .product-art--bundle-gta .bundle-cover__item { height: 150px; }
+  .game-pack-offer { grid-template-columns: 1fr; }
+  .game-pack-offer__cover { min-height: 170px; height: 170px; }
+  .game-pack-offer__body { min-height: 214px; padding: 17px; }
+  .game-pack-offer__price { margin-top: 4px; }
+  .detail-visual--bundle { height: 340px; min-height: 340px; padding: 34px 14px 42px; }
+  .detail-visual--bundle .bundle-cover__item { height: 240px; }
+  .detail-visual--bundle.detail-visual--bundle-gta .bundle-cover__item { height: 210px; }
+  .detail-visual--bundle .bundle-cover__item figcaption { font-size: .68rem; }
+  .detail-visual--bundle .bundle-cover__caption { font-size: .65rem; }
+}
+.product-art--controller-bundle { position: relative; display: flex; min-height: 285px; height: 285px; align-items: center; justify-content: center; padding: 43px 22px 38px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, rgba(23, 132, 255, .25), transparent 58%), linear-gradient(145deg, #0b1b33, #080d19 75%); }
+.product-art--controller-bundle::after { inset: 0; background: linear-gradient(180deg, rgba(2, 7, 15, .12), transparent 58%, rgba(2, 7, 15, .5)); }
+.controller-pair-cover { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; gap: 8px; }
+.controller-pair-cover figure { position: relative; z-index: 1; width: 47%; height: 174px; overflow: hidden; margin: 0; border: 1px solid rgba(157, 217, 255, .66); border-radius: 15px; background: #f5f6fa; box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
+.controller-pair-cover figure:nth-of-type(1) { transform: rotate(-5deg); }
+.controller-pair-cover figure:nth-of-type(2) { transform: rotate(5deg); }
+.controller-pair-cover figure img { width: 100%; height: 100%; min-height: 0; max-height: none; padding: 5px; object-fit: contain; background: #f5f6fa; }
+.controller-pair-cover figure figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 6px 4px; background: rgba(5, 12, 24, .88); color: #fff; font-size: .68rem; font-weight: 800; text-align: center; }
+.controller-pair-cover .bundle-cover__plus { left: 50%; }
+.controller-pair-cover--detail { height: 100%; padding: 24px; gap: 28px; }
+.controller-pair-cover--detail figure { width: 45%; height: 310px; border-radius: 18px; }
+.controller-pair-cover--detail figure img { height: 100%; padding: 12px; }
+.controller-pair-cover--detail figure figcaption { padding: 9px; font-size: .82rem; }
+.controller-pair-cover--detail .bundle-cover__plus { left: 50%; }
+.detail-visual--product .controller-pair-cover img { min-height: 0; max-height: none; }
+.cart-thumb--controllers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; overflow: hidden; border-radius: 12px; background: #f5f6fa; }
+.cart-thumb--controllers img { width: 100%; height: 100%; min-height: 0; object-fit: contain; background: white; }
+@media (max-width: 950px) { .product-art--controller-bundle { height: 270px; } }
+@media (max-width: 650px) {
+  .product-art--controller-bundle { height: 250px; min-height: 250px; padding-inline: 15px; }
+  .controller-pair-cover figure { height: 150px; }
+  .detail-visual--product .controller-pair-cover--detail { padding: 14px; gap: 12px; }
+  .detail-visual--product .controller-pair-cover--detail figure { height: 220px; }
+}
+.game-pack-cover { position: relative; min-height: 235px; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 45% 35%, rgba(11, 115, 255, .42), transparent 62%), linear-gradient(145deg, #081529, #101027); }
+.game-pack-cover::before { content: ""; position: absolute; inset: auto -10% -38% -10%; height: 64%; border-radius: 50%; background: radial-gradient(ellipse, rgba(16, 181, 255, .32), transparent 68%); }
+.game-pack-cover__art { position: absolute; inset: 18px 14px 35px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.game-pack-cover__art figure { position: relative; z-index: 1; width: 47%; height: 100%; overflow: hidden; margin: 0; border: 1px solid rgba(156, 224, 255, .72); border-radius: 13px; background: #10182a; box-shadow: 0 15px 28px rgba(0, 0, 0, .48); }
+.game-pack-cover__art figure:nth-child(1) { transform: rotate(-5deg) translateY(5px); }
+.game-pack-cover__art figure:nth-child(2) { transform: rotate(5deg) translateY(-3px); }
+.game-pack-cover__art img { width: 100%; height: 100%; object-fit: cover; }
+.game-pack-cover--3 .game-pack-cover__art { inset-inline: 8px; gap: 6px; }
+.game-pack-cover--3 .game-pack-cover__art figure { width: 31%; height: 88%; border-radius: 10px; }
+.game-pack-cover--3 .game-pack-cover__art figure:nth-child(1) { transform: rotate(-7deg) translateY(6px); }
+.game-pack-cover--3 .game-pack-cover__art figure:nth-child(2) { z-index: 2; transform: translateY(-7px); }
+.game-pack-cover--3 .game-pack-cover__art figure:nth-child(3) { transform: rotate(7deg) translateY(6px); }
+.game-pack-cover__caption { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: linear-gradient(90deg, rgba(4, 12, 25, .97), rgba(7, 33, 67, .92)); color: #b5eeff; letter-spacing: .12em; }
+.game-pack-cover__caption strong { font-size: .78rem; }
+.game-pack-cover__caption span { font-size: .62rem; font-weight: 800; }
+@media (max-width: 650px) {
+  .game-pack-cover { min-height: 170px; height: 170px; }
+  .game-pack-cover__art { inset: 12px 12px 31px; }
+  .game-pack-cover__caption { padding: 8px 11px; }
+}
