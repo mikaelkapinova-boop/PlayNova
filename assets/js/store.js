@@ -10,12 +10,13 @@ const PRODUCTS = {
   "game-cod-mw4": { id: "game-cod-mw4", title: "Call of Duty: Modern Warfare 4", subtitle: "Action · tir · multijoueur", price: 6490, image: "assets/products/call-of-duty-mw4.jpg", kind: "game", badge: "RÉCENT", detail: "Call of Duty: Modern Warfare 4 sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-cod-mw4", genre: "Action & tir" },
   "game-phantom-blade": { id: "game-phantom-blade", title: "Phantom Blade Zero", subtitle: "Action · aventure · combat", price: 6490, image: "assets/products/phantom-blade-zero.jpg", kind: "game", badge: "NOUVEAUTÉ", detail: "Phantom Blade Zero sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-phantom-blade", genre: "Action & aventure" },
   "game-requiem": { id: "game-requiem", title: "Resident Evil Requiem", subtitle: "Survie · horreur", price: 6490, image: "assets/products/resident-evil-requiem.jpg", kind: "game", badge: "NOUVEAUTÉ", detail: "Resident Evil Requiem sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-requiem", genre: "Survie & frissons" },
-  "game-football-manager": { id: "game-football-manager", title: "Football Manager 27 Console", subtitle: "Gestion · football", price: 5490, image: "assets/products/football-manager-27.jpg", kind: "game", badge: "RÉCENT", detail: "Football Manager 27 Console sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-football-manager", genre: "Sport & gestion" }
+  "game-football-manager": { id: "game-football-manager", title: "Football Manager 27 Console", subtitle: "Gestion · football", price: 5490, image: "assets/products/football-manager-27.jpg", kind: "game", badge: "RÉCENT", detail: "Football Manager 27 Console sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-football-manager", genre: "Sport & gestion" },
+  "game-ea-fc27": { id: "game-ea-fc27", title: "EA SPORTS FC 27", subtitle: "Football · matchs et carrière", price: 5990, image: "assets/products/ea-sports-fc-27.jpg", kind: "game", badge: "FOOTBALL", detail: "EA SPORTS FC 27 sur PlayStation 5. Format et disponibilité à confirmer.", href: "produit.html?article=game-ea-fc27", genre: "Sport & football" }
 };
 
-const GAME_IDS = ["game-gta6", "game-cod-mw4", "game-phantom-blade", "game-requiem", "game-football-manager"];
+const GAME_IDS = ["game-gta6", "game-cod-mw4", "game-phantom-blade", "game-requiem", "game-football-manager", "game-ea-fc27"];
 const PACK_PRICES = { 2: 10990, 3: 15990 };
-const PACK_GAME_EXAMPLES = { 2: ["game-gta6", "game-phantom-blade"], 3: ["game-gta6", "game-cod-mw4", "game-requiem"] };
+const PACK_GAME_EXAMPLES = { 2: ["game-gta6", "game-phantom-blade"], 3: ["game-gta6", "game-cod-mw4", "game-ea-fc27"] };
 const CART_KEY = "playnova-cart-v1";
 const euro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 

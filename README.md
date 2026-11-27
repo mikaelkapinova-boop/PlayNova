@@ -12,6 +12,7 @@ Ouvre `index.html` dans un navigateur. Le panier et le configurateur de packs ut
 - PlayStation 5 · 1 To + une manette + GTA VI : 649,90 €.
 - Pack fixe de 2 jeux au choix : 109,90 €.
 - Pack fixe de 3 jeux au choix : 159,90 €.
+- EA SPORTS FC 27 est proposé à l’unité et disponible dans les packs de jeux personnalisables.
 - Manette DualSense à l’unité : 54,90 €.
 - Pack de 2 manettes DualSense : 99,90 €.
 
